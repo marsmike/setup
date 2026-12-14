@@ -37,6 +37,11 @@ Onboarding is split from software setup:
   tools in one pass) and has a test pipeline. `ubuntu/01_minimal.sh` is the small
   alternative (Claude Code, herdr, tmux, and what the dotfiles require).
 
+- **`tools/coding-agents.sh`** — the one way the coding agents (claude, codex, agy,
+  opencode, gemini, pi) are installed, the same on macOS and Linux; both `01_basics.sh`
+  call it. Never add a Homebrew cask/formula or an npm global for one of them. The daily
+  update is the dotfiles' `agents-update` job (`bgstatus` shows it).
+
 The old `linux/` collection was consolidated into `bootstrap/` + `ubuntu/` (commit
 `cadde35`); it no longer exists.
 

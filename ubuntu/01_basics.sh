@@ -332,22 +332,16 @@ if ! command -v yt-dlp &>/dev/null; then
 fi
 
 # ==============================================================================
-# Claude Code
+# Coding agents: claude, codex, agy, opencode, gemini, pi (tools/coding-agents.sh:
+# the same on macOS and Linux; the dotfiles' agents-update timer keeps them current)
 # ==============================================================================
-echo "Installing Claude Code..."
-if curl -fsSL https://claude.ai/install.sh 2>/dev/null | bash; then
-  export PATH="$HOME/.local/bin:$PATH"
-  echo "Claude Code $(claude --version) installed."
-else
-  log_error "Failed to install Claude Code (download or installation failed)"
-  export PATH="$HOME/.local/bin:$PATH"
-fi
+export PATH="$HOME/.local/bin:$HOME/.opencode/bin:$PATH"
+bash "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/../tools/coding-agents.sh" install || log_error "Failed to install some coding agents"
 
 # ==============================================================================
-# Gemini CLI + GitHub Copilot extension
-# (requires nvm/node already loaded above)
+# Other npm CLIs (requires nvm/node already loaded above)
 # ==============================================================================
-for package in @google/gemini-cli @github/copilot @openai/codex obsidian-headless @mariozechner/pi-coding-agent; do
+for package in @github/copilot obsidian-headless; do
   echo "Installing $package..."
   npm install -g "$package" || log_error "Failed to install npm package: $package"
 done

@@ -85,14 +85,13 @@ FORMULAE=(
   timg
   nvm
   AlexsJones/llmfit/llmfit
-  yt-dlp gemini-cli
-  sst/tap/opencode   # upstream tap — homebrew-core lags releases
+  yt-dlp
 )
 for f in "${FORMULAE[@]}"; do brew_install "$f"; done
 
 # --- casks ---
 echo "Installing casks..."
-for c in ghostty codex handy; do cask_install "$c"; done  # handy = local Whisper push-to-talk dictation
+for c in ghostty handy; do cask_install "$c"; done  # handy = local Whisper push-to-talk dictation
 # Model backends + Antigravity: all self-update after install.
 # lm-studio serves local models on :1234; ollama-app runs the daemon on :11434
 # that proxies Ollama cloud models (`ollama signin` once).
@@ -128,20 +127,11 @@ if command -v bun &>/dev/null && ! command -v ccstatusline &>/dev/null; then
   bun add -g ccstatusline || echo "  ✗ ccstatusline install failed"
 fi
 
-# --- Claude Code (Anthropic's native installer → ~/.local/bin/claude) ---
-if ! command -v claude &>/dev/null; then
-  echo "Installing Claude Code..."
-  curl -fsSL https://claude.ai/install.sh | bash || echo "  ✗ Claude Code install failed"
-fi
-
-# --- Antigravity CLI (Google's installer → ~/.local/bin/agy, self-updates) ---
-if [ ! -x "$HOME/.local/bin/agy" ]; then
-  echo "Installing Antigravity CLI..."
-  curl -fsSL https://antigravity.google/cli/install.sh | bash || echo "  ✗ agy install failed"
-fi
-
-# Pi coding agent is installed by chezmoi's run_onchange_after_install-bun-globals.sh
-# (03_dotfiles.sh), next to the ~/.pi/agent config it reads.
+# --- Coding agents: claude, codex, agy, opencode, gemini, pi ---
+# One script, the same on macOS and Linux: native installers for claude, codex,
+# agy and opencode, bun for gemini and pi; never Homebrew or npm copies.
+# The dotfiles' agents-update job keeps them current (daily).
+bash "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/../tools/coding-agents.sh" install || FAILED+=("coding agents")
 
 # --- summary ---
 echo ""

@@ -184,10 +184,34 @@ Run `aihelp` for the full alias card.
 | Claude Code | Sonnet 5 / Opus 5.5 / Fable 5.1 | Anthropic; `cclm` → LM Studio | `cc` `cco` `cch` `ccf` `cck` `cclm` |
 | OpenCode | GLM 5.3 | Ollama cloud via local daemon (`:cloud` tags) | `oc` `ock` (Kimi K3) `ocf` `oclm` |
 | Pi | Qwen 3.8 27B splash | LM Studio `:1234` | `p` `pk` (Kimi K3) `pg` (GLM 5.3) |
-| Codex | gpt-6-sol medium | ChatGPT login; profiles `codex -p <name>` | `cx` `cxa` `cxf` `cxl` |
+| Codex | gpt-6-sol medium (`cxa`: gpt-6.3-astra) | ChatGPT login; profiles `codex -p <name>` | `cx` `cxa` `cxf` `cxl` |
 | Antigravity | — | Google account | `ag` |
 
 `03_dotfiles.sh` prints the one-time sign-ins at the end (`codex login`, `ollama signin`, `agy`, …).
+
+### How they are installed and kept current
+
+`tools/coding-agents.sh` is the one way, the same on macOS and Linux; both `01_basics.sh`
+call it. No Homebrew, npm or nvm copies: they differ per OS, a Node switch under nvm drops
+npm globals, and two copies on PATH make the version depend on PATH order.
+
+| Agent | Installed by | Runs from | Updated by |
+|-------|--------------|-----------|------------|
+| claude | `claude.ai/install.sh` | `~/.local/bin` | `claude update` |
+| codex | `chatgpt.com/codex/install.sh` | `~/.local/bin` | `codex update` |
+| agy | `antigravity.google/cli/install.sh` | `~/.local/bin` | `agy update` |
+| opencode | `opencode.ai/v2/install --no-modify-path` | `~/.opencode/bin` (on PATH via `~/.zshenv`) | `opencode upgrade` |
+| gemini, pi | `bun add -g …@latest` | `~/.bun/bin` | the same |
+
+```bash
+tools/coding-agents.sh status    # where each runs from, version, expected place or not
+tools/coding-agents.sh migrate   # remove Homebrew/npm/bun copies, install the expected way
+tools/coding-agents.sh update    # what the daily job runs
+```
+
+The dotfiles run `agents-update` (which calls `coding-agents.sh update`) daily at 05:30: a
+LaunchAgent on the Macs, a systemd user timer on Linux. `bgstatus` shows it next to the
+other background jobs (dotfiles-pull, dev-sync, ...); `bgstatus --all` for every machine.
 
 ---
 

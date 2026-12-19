@@ -213,6 +213,9 @@ The dotfiles run `agents-update` (which calls `coding-agents.sh update`) daily a
 LaunchAgent on the Macs, a systemd user timer on Linux. `bgstatus` shows it next to the
 other background jobs (dotfiles-pull, dev-sync, ...); `bgstatus --all` for every machine.
 
+On the Macs the dotfiles also run `packages-update` daily at 05:45: Homebrew formulae, uv tools and
+the other bun globals. Casks are only reported; `brew pin NAME` holds a formula back.
+
 ---
 
 ## Handy — local voice dictation (cross-platform)

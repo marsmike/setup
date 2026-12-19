@@ -66,5 +66,4 @@ Coding agents — one-time sign-ins (configs came from chezmoi; run `aihelp` for
   codex login                    # ChatGPT login
   ollama signin                  # enables :cloud models for OpenCode / Pi
   agy                            # Google login (browser)
-  LM Studio: download qwen3.8-27b-splash, default context 131072 (Pi / cclm / oclm)
 EOF

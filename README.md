@@ -182,7 +182,7 @@ Run `aihelp` for the full alias card.
 | Agent | Default model | Backend | Aliases |
 |-------|---------------|---------|---------|
 | Claude Code | Sonnet 5.5 / Opus 5.5 / Fable 5.2 | Anthropic | `cc` `cco` `ccf` |
-| OpenCode | DeepSeek V4.1 Flash 1214 | Ollama cloud via local daemon (`:cloud` tags) | `oc` `ock` (Kimi K3) |
+| OpenCode | Kimi K3.1 Pro (security review, expensive) | Ollama cloud via local daemon (`:cloud` tags) | `oc` |
 | Pi | DeepSeek V4.1 Flash 1214 | Ollama cloud via local daemon | `pd` |
 | Codex | GPT-6.3 Astra high | ChatGPT login; other profiles `codex -p <name>` | `cx` |
 | Antigravity | Gemini 4 Neon high | Google account | `ag` |
